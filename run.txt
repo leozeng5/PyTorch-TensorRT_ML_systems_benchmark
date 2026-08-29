@@ -1,0 +1,96 @@
+source ~/csc290env/bin/activate
+
+
+Command:
+
+2 OP:
+CPU:
+python3 conv_relu_bench.py --backend eager --device cpu --output-json eager_cpu_simple.json
+python3 conv_relu_bench.py --backend compiled --device cpu --output-json compiled_cpu_simple.json
+GPU:
+python3 conv_relu_bench.py --backend eager --device cuda --output-json eager_gpu_simple.json
+python3 conv_relu_bench.py --backend compiled --device cuda --output-json compiled_gpu_simple.json
+python3 conv_relu_bench.py --backend tensorrt --device cuda --output-json tensorrt_gpu_simple.json
+
+
+6 OP:
+CPU:
+python3 conv_deep_bench.py --backend eager --device cpu --output-json eager_cpu_deep.json
+python3 conv_deep_bench.py --backend compiled --device cpu --output-json compiled_cpu_deep.json
+GPU:
+python3 conv_deep_bench.py --backend eager --device cuda --output-json eager_gpu_deep.json
+python3 conv_deep_bench.py --backend compiled --device cuda --output-json compiled_gpu_deep.json
+python3 conv_deep_bench.py --backend tensorrt --device cuda --output-json tensorrt_gpu_deep.json
+
+
+Result:
+
+2 OP:
+CPU:
+eager
+[eager][cpu] batch=8: 19.2651 ms, 415.3 img/s
+[eager][cpu] batch=32: 78.3528 ms, 408.4 img/s
+[eager][cpu] batch=128: 268.8992 ms, 476.0 img/s
+compiled
+[compiled][cpu] batch=8: 22.8206 ms, 350.6 img/s
+[compiled][cpu] batch=32: 75.5002 ms, 423.8 img/s
+[compiled][cpu] batch=128: 274.1098 ms, 467.0 img/s
+
+GPU:
+eager
+[eager][cuda] batch=8: 1.5045 ms, 5317.3 img/s
+[eager][cuda] batch=32: 5.7046 ms, 5609.5 img/s
+[eager][cuda] batch=128: 24.5345 ms, 5217.1 img/s
+compiled
+[compiled][cuda] batch=8: 1.0227 ms, 7822.2 img/s
+[compiled][cuda] batch=32: 3.4006 ms, 9410.0 img/s
+[compiled][cuda] batch=128: 13.4919 ms, 9487.1 img/s
+tensorRT
+[tensorrt][cuda] batch=8: 8.5208 ms, 938.9 img/s
+[tensorrt][cuda] batch=32: 12.0075 ms, 2665.0 img/s
+[tensorrt][cuda] batch=128: 28.9943 ms, 4414.7 img/s
+
+6 OP:
+CPU:
+eager
+[eager][cpu] batch=8: 130.2763 ms, 61.4 img/s
+[eager][cpu] batch=32: 473.0773 ms, 67.6 img/s
+[eager][cpu] batch=128: 1745.5002 ms, 73.3 img/s
+compiled
+[compiled][cpu] batch=8: 94.2549 ms, 84.9 img/s
+[compiled][cpu] batch=32: 339.6472 ms, 94.2 img/s
+[compiled][cpu] batch=128: 1287.1907 ms, 99.4 img/s
+
+GPU:
+eager
+[eager][cuda] batch=8: 7.0450 ms, 1135.6 img/s
+[eager][cuda] batch=32: 27.0021 ms, 1185.1 img/s
+[eager][cuda] batch=128: 105.3977 ms, 1214.4 img/s
+compiled:
+[compiled][cuda] batch=8: 5.4160 ms, 1477.1 img/s
+[compiled][cuda] batch=32: 19.9825 ms, 1601.4 img/s
+[compiled][cuda] batch=128: 75.6087 ms, 1692.9 img/s
+tensorRT
+[tensorrt][cuda] batch=8: 6.2326 ms, 1283.6 img/s
+[tensorrt][cuda] batch=32: 13.6258 ms, 2348.5 img/s
+
+
+RESNET
+
+CPU:
+[eager][cpu] batch=8: 58.7317 ms, 136.2 img/s
+[eager][cpu] batch=32: 234.1520 ms, 136.7 img/s
+[eager][cpu] batch=128: 922.1868 ms, 138.8 img/s
+
+[compiled][cpu] batch=8: 47.8670 ms, 167.1 img/s
+[compiled][cpu] batch=32: 187.3418 ms, 170.8 img/s
+[compiled][cpu] batch=128: 581.9087 ms, 220.0 img/s
+
+GPU:
+[eager][cuda] batch=8: 2.5218 ms, 3172.3 img/s
+[eager][cuda] batch=32: 7.6204 ms, 4199.3 img/s
+[eager][cuda] batch=128: 36.9345 ms, 3465.6 img/s
+
+[compiled][cuda] batch=8: 2.4304 ms, 3291.6 img/s
+[compiled][cuda] batch=32: 6.5164 ms, 4910.7 img/s
+[compiled][cuda] batch=128: 31.5631 ms, 4055.4 img/s

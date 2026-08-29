@@ -1,0 +1,47 @@
+[
+  {
+    "backend": "eager",
+    "device": "cpu",
+    "batch_size": 8,
+    "input_shape": [
+      8,
+      3,
+      128,
+      128
+    ],
+    "iters": 50,
+    "warmup": 10,
+    "avg_latency_ms": 53.4773343400002,
+    "images_per_sec": 149.5960877394767
+  },
+  {
+    "backend": "eager",
+    "device": "cpu",
+    "batch_size": 32,
+    "input_shape": [
+      32,
+      3,
+      128,
+      128
+    ],
+    "iters": 50,
+    "warmup": 10,
+    "avg_latency_ms": 205.53184871999747,
+    "images_per_sec": 155.69363190808744
+  },
+  {
+    "backend": "eager",
+    "device": "cpu",
+    "batch_size": 128,
+    "input_shape": [
+      128,
+      3,
+      128,
+      128
+    ],
+    "iters": 50,
+    "warmup": 10,
+    "avg_latency_ms": 790.5920803800018,
+    "images_per_sec": 161.90397447249433
+  }
+]
